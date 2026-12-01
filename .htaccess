@@ -1,0 +1,66 @@
+# NOVA PICTURES — performance rules for Apache / LiteSpeed hosting
+# (most Tunisian shared hosts: cPanel, Hostinger, OVH…). Ignored by other servers.
+
+# ---------- Compression (text files are 70–85 % lighter over the network) ----------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# ---------- Correct types ----------
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType video/mp4 .mp4
+  AddType font/woff2 .woff2
+</IfModule>
+
+# ---------- Browser cache ----------
+# HTML, CSS and JS: always revalidated, so an update is visible right away
+# (the browser keeps its copy and gets a quick "304 Not Modified" when nothing changed).
+# Images, videos, fonts: kept 30 days.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|mp4|webm|mp3|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# ---------- Clean entry ----------
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# ================================================================
+# SECURITY
+# ================================================================
+# No folder listing.
+Options -Indexes
+
+# HTTPS everywhere (also works behind a proxy / CDN).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Internal files are never served: notes, sources, hidden folders (.claude, .git…).
+RedirectMatch 404 "/\.(?!well-known/)"
+RedirectMatch 404 "\.(md|bak|log|ps1|sh)$"
+RedirectMatch 404 "/(source-application|source-pricing|tools)(/|$)"
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://*.cloudflarestream.com; media-src 'self' https: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.youtube.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://*.cloudflarestream.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://drive.google.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+</IfModule>
+ServerSignature Off

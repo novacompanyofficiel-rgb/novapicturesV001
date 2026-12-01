@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /source-application/
+Disallow: /source-pricing/
+Disallow: /tools/
+Sitemap: https://novapicturescom.netlify.app/sitemap.xml

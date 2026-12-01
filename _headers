@@ -1,0 +1,26 @@
+# NOVA PICTURES — cache rules for Netlify / Cloudflare Pages (same policy as .htaccess).
+# These hosts compress files automatically.
+
+/*.html
+  Cache-Control: no-cache
+/*.css
+  Cache-Control: no-cache
+/*.js
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=2592000
+
+# Security headers for every page.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://*.cloudflarestream.com; media-src 'self' https: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.youtube.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://*.cloudflarestream.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://drive.google.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com; frame-ancestors 'none'; upgrade-insecure-requests
