@@ -14,7 +14,7 @@ Site statique (HTML, CSS, JavaScript, sans outil de build). Il suffit de mettre 
 
 ## Tout se règle dans `config.js`
 
-- `whatsappNumber` : numéro au format international, sans `+` ni espaces (ex. `21698626846`)
+- `whatsappNumber` : numéro au format international, sans `+` ni espaces (ex. `21655880531`)
 - `contactEmail` : affiché dans le footer et les pages légales
 - `social` : liens Instagram, Facebook, TikTok, YouTube, en `https://…`. Un lien vide est simplement caché
 - `formEndpoint` : l'adresse Google Apps Script qui reçoit les demandes de démo (Google Sheets)

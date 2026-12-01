@@ -339,7 +339,24 @@ if(productionGrid&&window.NOVA_VIDEO){
 function closeMedia(){mediaLoad?.abort();$$('#mediaScreen iframe,#mediaScreen .reel-yt-shield').forEach(f=>f.remove());$('#mediaScreen').classList.remove('has-embed');const v=$('#mediaVideo'),a=$('#mediaAudio');v.pause();v.removeAttribute('src');v.load();a.pause();a.removeAttribute('src');a.load();hideModal('#mediaModal')}
 $('#mediaClose').addEventListener('click',closeMedia);
 // Social contact, no invented number.
-function openWhatsApp(){const n=String(cfg.whatsappNumber||'').replace(/\D/g,'');if(!n){openBooking();return}const message=encodeURIComponent('Bonjour NOVA PICTURES, je voudrais discuter de mon projet de production vidéo.');window.open(`https://wa.me/${n}?text=${message}`,'_blank','noopener,noreferrer')}
+// WhatsApp: one or several numbers (config.js → whatsapp). With several, a small chooser opens.
+const waNumbers=(Array.isArray(cfg.whatsapp)&&cfg.whatsapp.length?cfg.whatsapp:[{number:cfg.whatsappNumber}]).map(x=>({label:String(x?.label||'').trim(),number:String(x?.number||'').replace(/\D/g,'')})).filter(x=>x.number.length>=8);
+const waPretty=n=>n.length===11&&n.startsWith('216')?`+216 ${n.slice(3,5)} ${n.slice(5,8)} ${n.slice(8)}`:'+'+n;
+const waLink=(n,text)=>`https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+// Fallback links (booking / review not sent): one link per number.
+const waFallbackLinks=(text,make)=>waNumbers.forEach(w=>make(waLink(w.number,text),waNumbers.length>1?`Envoyer sur WhatsApp (${w.label||waPretty(w.number)})`:'Envoyer sur WhatsApp'));
+let waLastFocus=null;
+function closeWaChooser(){const box=$('#waChooser');if(!box||box.hidden)return;box.classList.remove('is-open');setTimeout(()=>{box.hidden=true},reduced?0:220);waLastFocus?.focus?.()}
+function showWaChooser(text){waLastFocus=document.activeElement;let box=$('#waChooser');
+ if(!box){box=document.createElement('div');box.id='waChooser';box.className='wa-chooser';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','waChooserTitle');
+  box.innerHTML='<div class="wa-chooser-backdrop" data-wa-close></div><div class="wa-chooser-card"><button class="wa-chooser-close" type="button" aria-label="Fermer" data-wa-close>×</button><strong id="waChooserTitle">Écris-nous sur WhatsApp</strong><span class="wa-chooser-sub">Choisis un numéro</span><div class="wa-chooser-list"></div></div>';
+  document.body.append(box);box.addEventListener('click',e=>{if(e.target.closest('[data-wa-close]')||e.target.closest('a'))closeWaChooser()});
+  box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeWaChooser()}})}
+ const list=box.querySelector('.wa-chooser-list');list.replaceChildren(...waNumbers.map(w=>{const a=document.createElement('a');a.className='wa-chooser-option';a.href=waLink(w.number,text);a.target='_blank';a.rel='noopener noreferrer';
+  const name=document.createElement('strong');name.textContent=w.label||waPretty(w.number);a.append(name);if(w.label){const num=document.createElement('small');num.textContent=waPretty(w.number);a.append(num)}return a}));
+ box.hidden=false;requestAnimationFrame(()=>box.classList.add('is-open'));list.querySelector('a')?.focus()}
+function openWhatsApp(){if(!waNumbers.length){openBooking();return}const text='Bonjour NOVA PICTURES, je voudrais discuter de mon projet de production vidéo.';
+ if(waNumbers.length===1){window.open(waLink(waNumbers[0].number,text),'_blank','noopener,noreferrer');return}showWaChooser(text)}
 $('#whatsappButton').addEventListener('click',openWhatsApp);
 $$('[data-whatsapp]').forEach(b=>b.addEventListener('click',openWhatsApp));
 // Footer: real links only. Empty social/email entries are hidden instead of pointing to "#".
@@ -566,9 +583,7 @@ if(reviewForm){
   $('#reviewThanks h3').textContent=ok?'Merci pour ton avis !':'Ton avis est prêt';
   $('#reviewThanksText').textContent=ok?(data.publish?'Ton avis a été reçu. NOVA le relira avant publication.':'Ton avis privé a été reçu. Merci pour ton retour.'):'L’envoi automatique n’a pas abouti. Envoie-le en un clic :';
   box.querySelectorAll('a.text-link').forEach(a=>a.remove());
-  const wa=String(cfg.whatsappNumber||'').replace(/\D/g,'');
-  if(!ok&&wa&&data){const a=document.createElement('a');a.className='text-link';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Envoyer sur WhatsApp';
-   a.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Avis NOVA PICTURES — '+data.rating+'/5\n'+data.name+(data.brand?' ('+data.brand+')':'')+'\n\n'+data.text);box.append(a)}
+  if(!ok&&data)waFallbackLinks('Avis NOVA PICTURES — '+data.rating+'/5\n'+data.name+(data.brand?' ('+data.brand+')':'')+'\n\n'+data.text,(href,label)=>{const a=document.createElement('a');a.className='text-link';a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;a.href=href;box.append(a)});
   box.scrollIntoView({behavior:reduced?'instant':'smooth',block:'center'})};
  reviewForm.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
   const fd=new FormData(reviewForm),data={rating:fd.get('review_rating'),name:String(fd.get('review_name')||'').trim(),brand:String(fd.get('review_brand')||'').trim(),text:String(fd.get('review_text')||'').trim()};
@@ -925,7 +940,7 @@ $('#bookingForm').addEventListener('submit',async e=>{e.preventDefault();const e
  $('#bookingResultNote').textContent=sent?'NOVA te recontacte rapidement pour confirmer le rendez-vous.':'L’envoi automatique n’a pas abouti. Envoie-la en un clic :';
  const addLink=(href,text,external)=>{const a=document.createElement('a');a.href=href;a.className='text-link';a.textContent=text;if(external){a.target='_blank';a.rel='noopener noreferrer'}$('#bookingResult').append(a)};
  if(cfg.calendlyUrl)addLink(cfg.calendlyUrl,'Finaliser sur Calendly',true);
- if(!sent){const wa=String(cfg.whatsappNumber||'').replace(/\D/g,'');if(wa)addLink(`https://wa.me/${wa}?text=${encodeURIComponent(bookingSummary())}`,'Envoyer sur WhatsApp',true);
+ if(!sent){waFallbackLinks(bookingSummary(),(href,label)=>addLink(href,label,true));
   if(cfg.contactEmail)addLink(`mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Demande de rendez-vous NOVA PICTURES')}&body=${encodeURIComponent(bookingSummary())}`,'Envoyer par email',false);
   if(!$$('#bookingResult a.text-link').length)$('#bookingResultNote').textContent='L’envoi automatique n’a pas abouti. Copie le récapitulatif et envoie-le à NOVA.'}
  });
