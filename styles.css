@@ -1567,3 +1567,9 @@ html.hero-motion.site-entered .site-preloader.gone~main .hero-title{animation:no
 .voices-google{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:600 14px/1 var(--latin);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
 .voices-google:hover{transform:translateY(-2px);border-color:#fbbc04;box-shadow:0 12px 28px -14px rgba(0,0,0,.3)}
 .voices-google-stars{color:#fbbc04;letter-spacing:1px;font-size:13px}
+
+/* Avis clients — space between the card and "Voir la vidéo" (the caption that used to sit there was removed) */
+.voices-section .voices-actions,.voices-actions{margin-top:34px;position:relative;z-index:2}
+.voices-open{padding:14px 26px;gap:12px;font-size:13.5px;box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}
+.voices-open .voices-playmark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);font-size:9px;padding-left:2px}
+@media(max-width:600px){.voices-section .voices-actions,.voices-actions{margin-top:26px}.voices-open{padding:13px 22px;font-size:13px}}
