@@ -21,6 +21,11 @@ window.NOVA_CONFIG = Object.freeze({
   // Plusieurs numéros WhatsApp : au clic, le visiteur choisit. Une ligne par numéro.
   //   label  : le nom affiché (ex. 'Commercial', 'Production', un prénom). Laisse '' pour afficher juste le numéro.
   //   number : format international, sans + ni espaces (216 + les 8 chiffres)
+  // Lien « Laisser un avis Google » (fiche Google Business) : colle-le ici quand la fiche est vérifiée.
+  //   Google Business → « Demander des avis » → copier le lien (ex. https://g.page/r/XXXX/review).
+  //   Vide = le bouton ne s'affiche pas.
+  googleReviewUrl: '',
+
   whatsapp: [
     { label: '', number: '21655880531' },
   ],

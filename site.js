@@ -355,6 +355,10 @@ function showWaChooser(text){waLastFocus=document.activeElement;let box=$('#waCh
  const list=box.querySelector('.wa-chooser-list');list.replaceChildren(...waNumbers.map(w=>{const a=document.createElement('a');a.className='wa-chooser-option';a.href=waLink(w.number,text);a.target='_blank';a.rel='noopener noreferrer';
   const name=document.createElement('strong');name.textContent=w.label||waPretty(w.number);a.append(name);if(w.label){const num=document.createElement('small');num.textContent=waPretty(w.number);a.append(num)}return a}));
  box.hidden=false;requestAnimationFrame(()=>box.classList.add('is-open'));list.querySelector('a')?.focus()}
+// « Laisser un avis Google » button (Avis clients), only when config.googleReviewUrl is a real Google link.
+(()=>{const u=String(cfg.googleReviewUrl||'').trim(),box=$('.voices-actions');if(!box||!/^https:\/\/(g\.page|search\.google\.com|www\.google\.[a-z.]+|maps\.app\.goo\.gl|g\.co)\//i.test(u))return;
+ const a=document.createElement('a');a.className='voices-google';a.href=u;a.target='_blank';a.rel='noopener noreferrer';
+ a.innerHTML='<span class="voices-google-stars" aria-hidden="true">★★★★★</span><span>Laisser un avis sur Google</span>';box.append(a)})();
 function openWhatsApp(){if(!waNumbers.length){openBooking();return}const text='Bonjour NOVA PICTURES, je voudrais discuter de mon projet de production vidéo.';
  if(waNumbers.length===1){window.open(waLink(waNumbers[0].number,text),'_blank','noopener,noreferrer');return}showWaChooser(text)}
 $('#whatsappButton').addEventListener('click',openWhatsApp);

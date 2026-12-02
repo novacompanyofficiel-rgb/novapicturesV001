@@ -1,0 +1,13 @@
+// Cloudflare Workers — configuration du site NOVA PICTURES (novapics.com)
+// Le site est 100 % statique : Cloudflare sert les fichiers de ce dossier.
+{
+  "name": "novapicturesv001",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // Une adresse qui n'existe pas affiche la page 404.html (au lieu d'une page blanche).
+    "not_found_handling": "404-page",
+    // /site.html → /site (adresses courtes, comme aujourd'hui).
+    "html_handling": "auto-trailing-slash"
+  }
+}

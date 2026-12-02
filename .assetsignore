@@ -1,0 +1,17 @@
+# Fichiers du dossier qui ne doivent PAS être publiés sur novapics.com
+.git
+.gitignore
+.assetsignore
+.htaccess
+.claude
+wrangler.jsonc
+wrangler.toml
+node_modules
+README.md
+**/README.md
+data
+source-application
+source-pricing
+tools
+videos/portfolio
+videos/portfolio production

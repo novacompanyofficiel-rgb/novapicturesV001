@@ -1523,3 +1523,47 @@ html.hero-motion.site-entered .site-preloader.gone~main .hero-title{animation:no
 .wa-chooser-option:hover,.wa-chooser-option:focus-visible{border-color:#25d366;background:#f3fcf6;transform:translateY(-1px);outline:none}
 @media(max-width:560px){.wa-chooser{place-items:end center;padding:0}.wa-chooser-card{width:100%;margin:0;border-radius:20px 20px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.wa-chooser-card,.wa-chooser-backdrop{transition:none}}
+
+/* ===== 404 — "Cette scène n'existe pas" (pro dark design) ===== */
+.nf-page{margin:0;min-height:100dvh;background:#0b0b0d;color:#f4f2ee;font-family:var(--latin);overflow-x:hidden}
+.nf-page::before{content:"";position:fixed;inset:-20%;background:radial-gradient(circle at 50% 42%,rgba(79,107,255,.22),transparent 55%);pointer-events:none;animation:nfHalo 6s ease-in-out infinite}
+@keyframes nfHalo{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.nf{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:48px 20px 32px;text-align:center}
+.nf-logo{display:block;margin-bottom:10px;opacity:.95;transition:opacity .25s}
+.nf-logo:hover{opacity:.7}
+.nf-logo img{display:block;width:118px;height:auto}
+.nf-frame{position:relative;width:min(460px,86vw);aspect-ratio:16/8;display:grid;place-items:center;margin:6px 0 8px;animation:nfIn .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes nfIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.nf-corner{position:absolute;width:26px;height:26px;border-color:rgba(255,255,255,.55);border-style:solid;border-width:0}
+.nf-tl{top:0;left:0;border-top-width:2px;border-left-width:2px}
+.nf-tr{top:0;right:0;border-top-width:2px;border-right-width:2px}
+.nf-bl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.nf-br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+.nf-rec{position:absolute;top:12px;left:16px;display:flex;align-items:center;gap:7px;font:700 11px/1 var(--latin);letter-spacing:.18em;color:#ff5a5a}
+.nf-rec i{width:8px;height:8px;border-radius:50%;background:#ff4545;box-shadow:0 0 10px #ff4545;animation:nfBlink 1.2s steps(2,start) infinite}
+@keyframes nfBlink{to{visibility:hidden}}
+.nf-tc{position:absolute;top:12px;right:16px;font:600 11px/1 var(--latin);letter-spacing:.12em;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.nf-code{margin:0;font:400 italic clamp(110px,22vw,190px)/1 var(--serif);letter-spacing:-.05em;
+ background:linear-gradient(105deg,#fff 0 38%,#4f6bff 46%,#9fb0ff 50%,#4f6bff 54%,#fff 62% 100%) 0 0/300% 100% no-repeat;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:nfShine 4s cubic-bezier(.45,0,.25,1) .6s infinite}
+@keyframes nfShine{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+.nf h1{margin:0;font:700 clamp(28px,5vw,48px)/1.1 var(--latin);letter-spacing:-.04em}
+.nf h1 em{font-family:var(--serif);font-weight:400;color:#9fb0ff}
+.nf-ar{margin:0;font:500 clamp(15px,2.4vw,18px)/1.7 var(--arabic);color:rgba(255,255,255,.82)}
+.nf-fr{margin:0;max-width:520px;font:400 14.5px/1.6 var(--latin);color:rgba(255,255,255,.55)}
+.nf-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.nf-btn{display:inline-flex;align-items:center;justify-content:center;min-width:170px;height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font:600 14.5px/1 var(--latin);transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s}
+.nf-btn:hover{transform:translateY(-2px);border-color:#fff;background:rgba(255,255,255,.06)}
+.nf-btn:focus-visible{outline:2px solid #9fb0ff;outline-offset:3px}
+.nf-btn-main{background:#fff;color:#0b0b0d;border-color:#fff}
+.nf-btn-main:hover{background:#4f6bff;border-color:#4f6bff;color:#fff}
+.nf-btn-wa:hover{background:#25d366;border-color:#25d366;color:#0b0b0d}
+.nf-foot{margin:26px 0 0;font:500 12px/1.5 var(--latin);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+@media(max-width:520px){.nf-btn{min-width:0;flex:1 1 100%}.nf-frame{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.nf-page::before,.nf-frame,.nf-code,.nf-rec i{animation:none}.nf-code{color:#fff;background:none}}
+
+/* Avis clients — "Laisser un avis sur Google" */
+.voices-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.voices-google{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:600 14px/1 var(--latin);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
+.voices-google:hover{transform:translateY(-2px);border-color:#fbbc04;box-shadow:0 12px 28px -14px rgba(0,0,0,.3)}
+.voices-google-stars{color:#fbbc04;letter-spacing:1px;font-size:13px}
