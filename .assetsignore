@@ -8,6 +8,7 @@ wrangler.jsonc
 wrangler.toml
 node_modules
 README.md
+*/README.md
 **/README.md
 data
 source-application
