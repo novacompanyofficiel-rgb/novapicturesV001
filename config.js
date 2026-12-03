@@ -33,10 +33,10 @@ window.NOVA_CONFIG = Object.freeze({
   calendlyUrl: '',                 // facultatif
 
   social: {
-    instagram: '',                 // ex. 'https://www.instagram.com/novapictures'
-    facebook: '',
-    tiktok: '',
-    youtube: ''
+    instagram: 'https://www.instagram.com/novapictures.tn/',
+    facebook: 'https://www.facebook.com/profile.php?id=61596905952020',
+    tiktok: 'https://www.tiktok.com/@novapictures.tn',
+    youtube: 'https://www.youtube.com/@novapictures.tunisia'
   },
 
   // ---------- Formulaires (Google Apps Script → Google Sheets) ----------

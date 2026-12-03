@@ -1459,7 +1459,7 @@ html.hero-motion.site-entered .site-preloader.gone~main .hero-title{animation:no
 .intro-page .intro-brand{position:relative}
 .intro-page .intro-brand img{display:block}
 .intro-page .intro-brand::after{content:"";position:absolute;inset:0;pointer-events:none;
- -webkit-mask:url("assets/brand/nova-black.png") center/100% 100% no-repeat;mask:url("assets/brand/nova-black.png") center/100% 100% no-repeat;
+ -webkit-mask:url("assets/brand/nova-logo-black.png") center/100% 100% no-repeat;mask:url("assets/brand/nova-logo-black.png") center/100% 100% no-repeat;
  background:linear-gradient(105deg,transparent 0 38%,#4f6bff 46%,#9fb0ff 50%,#4f6bff 54%,transparent 62% 100%) 0 0/300% 100% no-repeat;
  animation:novaLogoShine 3.6s cubic-bezier(.45,0,.25,1) 1.1s infinite}
 @keyframes novaLogoShine{0%{background-position:100% 0}55%,100%{background-position:0 0}}
@@ -1478,7 +1478,7 @@ html.hero-motion.site-entered .site-preloader.gone~main .hero-title{animation:no
 .brand-link{position:relative;display:block}
 .brand-link img{display:block;width:100%;height:auto}
 .brand-link::after{content:"";position:absolute;inset:0;pointer-events:none;
- -webkit-mask:url("assets/brand/nova-black.png") center/100% 100% no-repeat;mask:url("assets/brand/nova-black.png") center/100% 100% no-repeat;
+ -webkit-mask:url("assets/brand/nova-logo-black.png") center/100% 100% no-repeat;mask:url("assets/brand/nova-logo-black.png") center/100% 100% no-repeat;
  background:linear-gradient(105deg,transparent 0 38%,#4f6bff 46%,#9fb0ff 50%,#4f6bff 54%,transparent 62% 100%) 0 0/300% 100% no-repeat;
  animation:novaLogoShine 4.2s cubic-bezier(.45,0,.25,1) 1.4s infinite}
 @media(prefers-reduced-motion:reduce){.brand-link::after{display:none}}
