@@ -17,7 +17,7 @@
 window.NOVA_CONFIG = Object.freeze({
 
   // ---------- Contact ----------
-  whatsappNumber: '21655880531',   // numéro principal : +216 55 880 531 (format international, sans + ni espaces)
+  whatsappNumber: '21698626846',   // numéro principal : +216 98 626 846 (format international, sans + ni espaces)
   // Plusieurs numéros WhatsApp : au clic, le visiteur choisit. Une ligne par numéro.
   //   label  : le nom affiché (ex. 'Commercial', 'Production', un prénom). Laisse '' pour afficher juste le numéro.
   //   number : format international, sans + ni espaces (216 + les 8 chiffres)
@@ -27,7 +27,7 @@ window.NOVA_CONFIG = Object.freeze({
   googleReviewUrl: '',
 
   whatsapp: [
-    { label: '', number: '21655880531' },
+    { label: '', number: '21698626846' },
   ],
   contactEmail: 'novacompany.officiel@gmail.com',
   calendlyUrl: '',                 // facultatif
