@@ -150,7 +150,7 @@ function openMedia(src,poster,label,vertical=false,startAt=0){
  const m=$('#mediaModal'),img=$('#mediaPoster'),video=$('#mediaVideo');
  const aud=$('#mediaAudio');aud.pause();aud.removeAttribute('src');aud.load();$('#audioReviewPanel').hidden=true;$('#textReviewPanel').hidden=true;$('#mediaScreen').hidden=false;$('#mediaScreen').classList.toggle('is-vertical',vertical);
  $('#mediaHeading').textContent=label||'NOVA PICTURES';$('#mediaHint').textContent='';if(poster){img.src=poster;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}video.hidden=true;video.pause();video.removeAttribute('src');video.load();
- $$('#mediaScreen iframe,#mediaScreen .reel-yt-shield').forEach(f=>f.remove());$('#mediaScreen').classList.remove('has-embed');
+ $$('#mediaScreen iframe,#mediaScreen .reel-yt-shield,#mediaScreen .yt-cover').forEach(f=>f.remove());$('#mediaScreen').classList.remove('has-embed');
  const info=window.NOVA_VIDEO?NOVA_VIDEO.parse(src):{kind:src?'file':'none',src};
  if(info.kind==='embed'){img.hidden=true;video.hidden=true;$('#mediaScreen').classList.add('has-embed');$('#mediaScreen').classList.toggle('is-vertical',vertical||info.vertical);mountCleanEmbed($('#mediaScreen'),info,label,true);src=''}
  showModal('#mediaModal');
@@ -336,7 +336,7 @@ if(productionGrid&&window.NOVA_VIDEO){
  if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible)tryPlay();else v.pause()},{threshold:.15}).observe(btn);else tryPlay();
  new MutationObserver(()=>{if($('#mediaModal').hidden)tryPlay();else v.pause()}).observe($('#mediaModal'),{attributes:true,attributeFilter:['hidden']});
 })();
-function closeMedia(){mediaLoad?.abort();$$('#mediaScreen iframe,#mediaScreen .reel-yt-shield').forEach(f=>f.remove());$('#mediaScreen').classList.remove('has-embed');const v=$('#mediaVideo'),a=$('#mediaAudio');v.pause();v.removeAttribute('src');v.load();a.pause();a.removeAttribute('src');a.load();hideModal('#mediaModal')}
+function closeMedia(){mediaLoad?.abort();$$('#mediaScreen iframe,#mediaScreen .reel-yt-shield,#mediaScreen .yt-cover').forEach(f=>f.remove());$('#mediaScreen').classList.remove('has-embed');const v=$('#mediaVideo'),a=$('#mediaAudio');v.pause();v.removeAttribute('src');v.load();a.pause();a.removeAttribute('src');a.load();hideModal('#mediaModal')}
 $('#mediaClose').addEventListener('click',closeMedia);
 // Social contact, no invented number.
 // WhatsApp: one or several numbers (config.js → whatsapp). With several, a small chooser opens.
@@ -640,6 +640,9 @@ function mountCleanEmbed(fr,info,title,snd){
  f.classList.add('reel-yt');f.tabIndex=-1;
  const shield=document.createElement('div');shield.className='reel-yt-shield';shield.setAttribute('role','button');shield.tabIndex=0;shield.setAttribute('aria-label','Lecture ou pause');
  const inReel=fr.classList.contains('reel-frame');if(inReel)fr.classList.add('has-yt');
+ // YouTube shows a black frame while it loads: its thumbnail covers the player until the video plays.
+ const cover=new Image();cover.className='yt-cover-img';cover.alt='';cover.decoding='async';cover.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';const spin=document.createElement('span');spin.className='yt-cover-spin';spin.setAttribute('aria-hidden','true');const coverWrap=document.createElement('div');coverWrap.className='yt-cover';coverWrap.append(cover,spin);
+ const hideCover=()=>{coverWrap.classList.add('is-gone');setTimeout(()=>coverWrap.remove(),450)};
  let state=-1,dur=0,base=0,baseAt=0,raf=0,poll=0,soundAsked=false,unmutedAt=0;const toggle=()=>ytCmd(f,state===1||state===3?'pauseVideo':'playVideo');
  // Progress line: YouTube only reports the time now and then, so the position is advanced locally between reports.
  const tick=()=>{if(!f.isConnected){clearInterval(poll);return}if(dur>0&&inReel){const t=state===1?base+(performance.now()-baseAt)/1000:base;$('#reelFill').style.transform=`scaleX(${Math.max(0,Math.min(1,t/dur))})`}raf=requestAnimationFrame(tick)};
@@ -650,13 +653,13 @@ function mountCleanEmbed(fr,info,title,snd){
   if(info&&info.duration>0)dur=info.duration;if(info&&typeof info.currentTime==='number'){base=info.currentTime;baseAt=performance.now()}
   if(st===1&&snd&&!soundAsked){soundAsked=true;unmutedAt=performance.now();ytCmd(f,'unMute')}
   if(st===2&&unmutedAt&&performance.now()-unmutedAt<1500){unmutedAt=0;ytCmd(f,'mute');ytCmd(f,'playVideo');return} // sound refused: keep playing silently
-  if(typeof st==='number'&&st!==state){if(state===1&&st!==1){base=base+(performance.now()-baseAt)/1000*(baseAt?1:0);baseAt=performance.now()}if(st===1)baseAt=performance.now();state=st;shield.classList.toggle('is-paused',st===2);if(st===0&&inReel&&!reelOverlay.hidden)stepReel(1)}};
+  if(typeof st==='number'&&st!==state){if(state===1&&st!==1){base=base+(performance.now()-baseAt)/1000*(baseAt?1:0);baseAt=performance.now()}if(st===1){baseAt=performance.now();hideCover()}state=st;shield.classList.toggle('is-paused',st===2);if(st===0&&inReel&&!reelOverlay.hidden)stepReel(1)}};
  addEventListener('message',onMsg);
  shield.addEventListener('click',toggle);shield.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toggle()}});
  // No play/mute command on load (it made YouTube flash its own pause icon): the URL already asks for autoplay with the right sound.
  // Fallback only if the video has not started after 1.5 s.
  f.addEventListener('load',()=>{listen();poll=setInterval(listen,1000);raf=requestAnimationFrame(tick);setTimeout(()=>{if(f.isConnected&&state!==1&&state!==3)ytCmd(f,'playVideo')},1500)});
- fr.append(f,shield)}
+ fr.append(f,coverWrap,shield)}
 const reelStatus=$('#reelStatus');
 const mobileReels=matchMedia('(max-width: 780px), (pointer: coarse)');
 const reelWebFile=src=>/^videos\/reels-web\/[\w-]+\.mp4$/.test(src);
@@ -671,7 +674,7 @@ function renderReel(){
  reelLoad=new AbortController();
  const events={signal:reelLoad.signal},r=reels[reelIndex],frame=$('.reel-frame');
  reelFailed=false;
- $$('.reel-frame iframe,.reel-yt-shield').forEach(f=>f.remove());
+ $$('.reel-frame iframe,.reel-yt-shield,.reel-frame .yt-cover').forEach(f=>f.remove());
  frame.classList.remove('has-embed');
  reelVideo.pause();
  reelVideo.classList.remove('has-video');
@@ -733,7 +736,7 @@ if(!reels.length)$('#creatorStack')?.closest('.creator-feature')?.setAttribute('
 // Pause the card loops while the full-screen reels are open.
 const pauseCardLoops=on=>$$('#creatorStack .card-loop').forEach(v=>{if(v.tagName==='VIDEO')on?v.pause():v.play().catch(()=>{})});
 function openReels(start=0){if(!reels.length)return;pauseCardLoops(true);showModal('#reelsOverlay');reelIndex=start%reels.length;renderReel()}
-function closeReels(){reelLoad?.abort();$$('.reel-frame iframe,.reel-yt-shield').forEach(f=>f.remove());$('.reel-frame').classList.remove('has-embed','has-yt');reelVideo.pause();reelVideo.removeAttribute('src');reelVideo.load();hideModal('#reelsOverlay');pauseCardLoops(false)}
+function closeReels(){reelLoad?.abort();$$('.reel-frame iframe,.reel-yt-shield,.reel-frame .yt-cover').forEach(f=>f.remove());$('.reel-frame').classList.remove('has-embed','has-yt');reelVideo.pause();reelVideo.removeAttribute('src');reelVideo.load();hideModal('#reelsOverlay');pauseCardLoops(false)}
 const REEL_EASE='cubic-bezier(.32,.72,0,1)';let reelBusy=false;
 function snapshotReel(frame){
  const r=frame.getBoundingClientRect(),g=document.createElement('div');g.className='reel-ghost';

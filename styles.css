@@ -1573,3 +1573,11 @@ html.hero-motion.site-entered .site-preloader.gone~main .hero-title{animation:no
 .voices-open{padding:14px 26px;gap:12px;font-size:13.5px;box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}
 .voices-open .voices-playmark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);font-size:9px;padding-left:2px}
 @media(max-width:600px){.voices-section .voices-actions,.voices-actions{margin-top:26px}.voices-open{padding:13px 22px;font-size:13px}}
+
+/* YouTube: thumbnail over the player while it loads (no black screen) */
+.yt-cover{position:absolute;inset:0;z-index:1;background:#000;overflow:hidden;pointer-events:none;transition:opacity .4s ease}
+.yt-cover.is-gone{opacity:0}
+.yt-cover-img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.yt-cover-spin{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:ytspin .9s linear infinite}
+@keyframes ytspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.yt-cover-spin{animation-duration:2.4s}}
