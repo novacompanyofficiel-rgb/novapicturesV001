@@ -624,7 +624,10 @@ const reelOverlay=$('#reelsOverlay'),reelVideo=$('#reelVideo'),reelPoster=$('#re
 const shuffle=arr=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
 const reelFiles=(Array.isArray(mediaLinks.reels)?mediaLinks.reels:[]).map(item=>typeof item==='string'?{poster:'',title:'Reel',src:item.trim()}:{poster:item?.poster||'',title:item?.title||'Reel',src:item?.src||''}).filter(item=>item.src);
 const reelVerticals=(Array.isArray(mediaLinks.production)?mediaLinks.production:[]).filter(pr=>pr&&pr.reel===true&&String(pr.video||'').trim()).map(pr=>{const src=String(pr.video).trim(),yt=(src.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{6,})/)||[])[1];return {poster:yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':'',title:String(pr.title||'Reel'),src}});
-const reels=(()=>{const f=shuffle(reelFiles.slice()),head=f.splice(0,3);return head.concat(shuffle(f.concat(reelVerticals)))})();
+// config.js → video.reelOrder (MP4 path or YouTube id) fixes the order; empty = shuffled on each visit. The 3 stacked cards are always the first 3 MP4 files.
+const reelKey=r=>(String(r.src).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1]||String(r.src).trim();
+const reelOrder=(Array.isArray(mediaLinks.reelOrder)?mediaLinks.reelOrder:[]).map(String);
+const reels=(()=>{if(reelOrder.length){const all=reelFiles.concat(reelVerticals),rank=r=>{const i=reelOrder.indexOf(reelKey(r));return i<0?1e6:i},sorted=all.slice().sort((a,b)=>rank(a)-rank(b)),head=sorted.filter(r=>reelFiles.includes(r)).slice(0,3);return head.concat(sorted.filter(r=>!head.includes(r)))}const f=shuffle(reelFiles.slice()),head=f.splice(0,3);return head.concat(shuffle(f.concat(reelVerticals)))})();
 let reelIndex=0,reelSound=true,reelScrollTime=0,reelPointer=0;
 // YouTube inside the reel player: no title, channel, controls or logo. The video is slightly enlarged (edges cropped)
 // and a transparent layer on top handles play/pause and lets swipe/wheel reach the reel navigation.

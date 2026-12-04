@@ -61,6 +61,10 @@ window.NOVA_CONFIG = Object.freeze({
       'videos/reels-web/AQMpxHz-hd.mp4',
       'videos/reels-web/AQMw9JB-hd.mp4',
     ],
+    // Ordre des Reels (fichier MP4 ou identifiant YouTube). Vide [] = ordre mélangé à chaque visite.
+    // Les 3 cartes visibles en pile sont toujours les 3 premiers MP4 de cette liste.
+    reelOrder: [],
+
 
     // ----- PORTFOLIO PRODUCTION (événements, clips, films de marque) -----
     // Ajoute un objet par projet. video accepte un fichier local ou un lien pris en charge.
@@ -72,15 +76,16 @@ window.NOVA_CONFIG = Object.freeze({
       {"title":"Fix N Go — Promotional Video","category":"Publicités","video":"https://www.youtube.com/watch?v=9j4Ohvev94I"},
       {"title":"Sport · 01","category":"Sport","video":"https://www.youtube.com/watch?v=nmMtv3I18A8"},
       {"title":"Podcasts · 02","category":"Podcasts","video":"https://www.youtube.com/watch?v=auFlxUPcJ_Q"},
-      {"title":"Reels · 08","category":"Reels","video":"https://www.youtube.com/watch?v=c8rZc6w0Ai8","vertical":true,"reel":true},
-      {"title":"Événements · 16","category":"Événements","video":"https://www.youtube.com/watch?v=6jcuUCNOL5E"},
-      {"title":"Films de marque · 01","category":"Films de marque","video":"https://www.youtube.com/watch?v=mIcE34d0q0k","vertical":true},
       {"title":"Clips · 01","category":"Clips","video":"https://www.youtube.com/watch?v=AqRqk5jkHYw"},
       {"title":"Événements · 03","category":"Événements","video":"https://www.youtube.com/watch?v=7nMqZr6C4oQ"},
+      {"title":"Films de marque · 01","category":"Films de marque","video":"https://www.youtube.com/watch?v=mIcE34d0q0k","vertical":true},
       {"title":"Événements · 08","category":"Événements","video":"https://www.youtube.com/watch?v=5Mmupch8lz0"},
-      {"title":"Reels · 02","category":"Reels","video":"https://www.youtube.com/watch?v=CJiSbX9_12k"},
-      {"title":"Clips · 02","category":"Clips","video":"https://www.youtube.com/watch?v=bKXIAp6XuQo"},
       {"title":"Sport · 05","category":"Sport","video":"https://www.youtube.com/watch?v=h6ydwfeUnU4"},
+      {"title":"Reels · 02","category":"Reels","video":"https://www.youtube.com/watch?v=CJiSbX9_12k"},
+      {"title":"Événements · 11","category":"Événements","video":"https://www.youtube.com/watch?v=UEQRXsorVdg"},
+      {"title":"Événements · 16","category":"Événements","video":"https://www.youtube.com/watch?v=6jcuUCNOL5E"},
+      {"title":"Reels · 08","category":"Reels","video":"https://www.youtube.com/watch?v=c8rZc6w0Ai8","vertical":true,"reel":true},
+      {"title":"Clips · 02","category":"Clips","video":"https://www.youtube.com/watch?v=bKXIAp6XuQo"},
       {"title":"Mariages · 03","category":"Mariages","video":"https://www.youtube.com/watch?v=SvQCOFN941M","vertical":true},
       {"title":"Publicités · 02","category":"Publicités","video":"https://www.youtube.com/watch?v=3aIjKCGgzJw"},
       {"title":"Événements · 02","category":"Événements","video":"https://www.youtube.com/watch?v=03yXC82N3AA"},
@@ -95,7 +100,6 @@ window.NOVA_CONFIG = Object.freeze({
       {"title":"Mariages · 02","category":"Mariages","video":"https://www.youtube.com/watch?v=Iw_pCjwoNJ0","vertical":true},
       {"title":"Cafés · 01","category":"Cafés","video":"https://www.youtube.com/watch?v=88TDyPsQYDc"},
       {"title":"Sport · 04","category":"Sport","video":"https://www.youtube.com/watch?v=aP6L0b45BPw","vertical":true},
-      {"title":"Événements · 11","category":"Événements","video":"https://www.youtube.com/watch?v=UEQRXsorVdg"},
       {"title":"Sport · 07","category":"Sport","video":"https://www.youtube.com/watch?v=YTADdiPJp8A"},
       {"title":"Événements · 06","category":"Événements","video":"https://www.youtube.com/watch?v=TfhGM8aKTng"},
       {"title":"Sport · 09","category":"Sport","video":"https://www.youtube.com/watch?v=n-kjUEv-Q-M","vertical":true},
