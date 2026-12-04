@@ -11,7 +11,7 @@
 //    • Instagram (reel ou post)    https://www.instagram.com/reel/...
 //    • Facebook                    https://www.facebook.com/.../videos/...
 //    • Vimeo                       https://vimeo.com/...
-//    • Fichier MP4                 'videos/ma-video.mp4'  ou  https://.../video.mp4
+//    • Fichier MP4                 https://media.novapics.com/videos/...mp4 (bucket Cloudflare R2 « nova-pictures-videos »)
 //  Laisse '' (vide) : la vignette s'affiche à la place de la vidéo.
 // =====================================================================
 window.NOVA_CONFIG = Object.freeze({
@@ -45,30 +45,30 @@ window.NOVA_CONFIG = Object.freeze({
 
   // ---------- Vidéos ----------
   video: {
-    intro:    'videos/video presntation/intro-coming-soon-30s.mp4',
-    introPoster: 'videos/video presntation/intro-coming-soon.jpg', // 1re image de l'intro (affichée pendant le chargement)
-    showreel: 'videos/video presntation/intro-coming-soon-30s.mp4',
-    showreelPoster: 'videos/video presntation/intro-coming-soon.jpg',
+    intro:    'https://media.novapics.com/videos/video%20presntation/intro-coming-soon-30s.mp4',
+    introPoster: 'https://media.novapics.com/videos/video%20presntation/intro-coming-soon.jpg', // 1re image de l'intro (affichée pendant le chargement)
+    showreel: 'https://media.novapics.com/videos/video%20presntation/intro-coming-soon-30s.mp4',
+    showreelPoster: 'https://media.novapics.com/videos/video%20presntation/intro-coming-soon.jpg',
 
     // ----- REELS (section « Créations ») -----
     // Une ligne = une vidéo. Ajoute ou supprime des lignes quand tu veux :
     // le compteur « 06 Reels » se met à jour tout seul.
     // Les 3 premières s'affichent sur les cartes (centre, gauche, droite).
     reels: [
-      'videos/reels-web/a133-hd.mp4',
-      'videos/reels-web/a15-hd.mp4',
-      'videos/reels-web/AQM6Mhj-hd.mp4',
-      'videos/reels-web/AQMpxHz-hd.mp4',
-      'videos/reels-web/AQMw9JB-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/a133-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/a15-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/AQM6Mhj-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/AQMpxHz-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/AQMw9JB-hd.mp4',
     ],
     // Ordre des Reels (fichier MP4 ou identifiant YouTube). Vide [] = ordre mélangé à chaque visite.
     // Les 3 cartes visibles en pile sont toujours les 3 premiers MP4 de cette liste.
     reelOrder: [
-      'videos/reels-web/AQMpxHz-hd.mp4',
-      'videos/reels-web/a15-hd.mp4',
-      'videos/reels-web/AQMw9JB-hd.mp4',
-      'videos/reels-web/a133-hd.mp4',
-      'videos/reels-web/AQM6Mhj-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/AQMpxHz-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/a15-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/AQMw9JB-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/a133-hd.mp4',
+      'https://media.novapics.com/videos/reels-web/AQM6Mhj-hd.mp4',
       '5iZL8A-Eo-I',
       'c8rZc6w0Ai8',
       'FD57r_moa1I',
@@ -132,8 +132,8 @@ window.NOVA_CONFIG = Object.freeze({
     // Une ligne = un avis. Ajoute ou supprime des lignes quand tu veux.
     //   name : le nom affiché   role : la ligne sous le nom   video : le fichier ou le lien
     reviews: [
-      { name: 'Témoignage client 2', role: '', video: 'videos/reviews/IMG_9281-web.mp4', poster: 'videos/reviews/IMG_9281-web.jpg' },
-      { name: 'Témoignage client', role: '', video: 'videos/reviews/L3ziiiz0028-web.mp4', poster: 'videos/reviews/L3ziiiz0028-web.jpg' },
+      { name: 'Témoignage client 2', role: '', video: 'https://media.novapics.com/videos/reviews/IMG_9281-web.mp4', poster: 'https://media.novapics.com/videos/reviews/IMG_9281-web.jpg' },
+      { name: 'Témoignage client', role: '', video: 'https://media.novapics.com/videos/reviews/L3ziiiz0028-web.mp4', poster: 'https://media.novapics.com/videos/reviews/L3ziiiz0028-web.jpg' },
     ],
 
     reviewAudio: ''  // Avis audio (fichier MP3)

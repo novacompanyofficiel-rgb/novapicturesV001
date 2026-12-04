@@ -8,3 +8,8 @@
 /source-pricing/
 /tools/
 /.claude/
+
+# Vidéos : hébergées sur Cloudflare R2 (https://media.novapics.com), plus dans GitHub
+/videos/*
+!/videos/.gitkeep
+/.wrangler/

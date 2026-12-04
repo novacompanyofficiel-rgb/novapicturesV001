@@ -125,13 +125,13 @@ function showVideo(){
 video.volume=.7;
 video.muted=false;
 updateVolume();
-const introLink=typeof config.video?.intro==='string'&&config.video.intro.trim()?config.video.intro.trim():'videos/video presntation/intro-coming-soon-30s.mp4';
+const introLink=typeof config.video?.intro==='string'&&config.video.intro.trim()?config.video.intro.trim():'https://media.novapics.com/videos/video%20presntation/intro-coming-soon-30s.mp4';
 const introInfo=window.NOVA_VIDEO?NOVA_VIDEO.parse(introLink,{autoplay:true,muted:false}):{kind:'file',src:introLink};
 if(introInfo.kind==='embed'){
  // External players bring their own controls.
  usePosterFallback();poster.hidden=true;document.getElementById('introPlayer').classList.add('has-embed');
  document.getElementById('introPlayer').prepend(NOVA_VIDEO.frame(introInfo,'Film de présentation NOVA'));
-}else video.src=introInfo.src||'videos/video presntation/intro-coming-soon-30s.mp4';
+}else video.src=introInfo.src||'https://media.novapics.com/videos/video%20presntation/intro-coming-soon-30s.mp4';
 video.addEventListener('loadedmetadata',()=>{
  if(duration()){showVideo()}else usePosterFallback();
 });

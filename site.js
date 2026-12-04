@@ -662,7 +662,7 @@ function mountCleanEmbed(fr,info,title,snd){
  fr.append(f,coverWrap,shield)}
 const reelStatus=$('#reelStatus');
 const mobileReels=matchMedia('(max-width: 780px), (pointer: coarse)');
-const reelWebFile=src=>/^videos\/reels-web\/[\w-]+\.mp4$/.test(src);
+const reelWebFile=src=>/^(?:https:\/\/media\.novapics\.com\/)?videos\/reels-web\/[\w-]+\.mp4$/.test(src);
 const reelCover=reel=>reel?.poster||(reelWebFile(reel?.src)?reel.src.replace(/\.mp4$/,'.jpg'):window.NOVA_VIDEO?.parse(reel?.src).poster||'');
 let reelLoad,reelFailed=false;
 function setReelStatus(message){
