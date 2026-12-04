@@ -63,7 +63,16 @@ window.NOVA_CONFIG = Object.freeze({
     ],
     // Ordre des Reels (fichier MP4 ou identifiant YouTube). Vide [] = ordre mélangé à chaque visite.
     // Les 3 cartes visibles en pile sont toujours les 3 premiers MP4 de cette liste.
-    reelOrder: [],
+    reelOrder: [
+      'videos/reels-web/AQMpxHz-hd.mp4',
+      'videos/reels-web/a15-hd.mp4',
+      'videos/reels-web/AQMw9JB-hd.mp4',
+      'videos/reels-web/a133-hd.mp4',
+      'videos/reels-web/AQM6Mhj-hd.mp4',
+      '5iZL8A-Eo-I',
+      'c8rZc6w0Ai8',
+      'FD57r_moa1I',
+    ],
 
 
     // ----- PORTFOLIO PRODUCTION (événements, clips, films de marque) -----
@@ -92,7 +101,7 @@ window.NOVA_CONFIG = Object.freeze({
       {"title":"Reels · 13","category":"Reels","video":"https://www.youtube.com/watch?v=qLFwrvMc1OM","vertical":true},
       {"title":"Sport · 02","category":"Sport","video":"https://www.youtube.com/watch?v=e08Ia3rFgms"},
       {"title":"Sport · 03","category":"Sport","video":"https://www.youtube.com/watch?v=WjLna4E_Ulg"},
-      {"title":"Reels · 11","category":"Reels","video":"https://www.youtube.com/watch?v=0Orb9gH7pSo","vertical":true,"reel":true},
+      {"title":"Reels · 11","category":"Reels","video":"https://www.youtube.com/watch?v=0Orb9gH7pSo","vertical":true},
       {"title":"Reels · 04","category":"Reels","video":"https://www.youtube.com/watch?v=W1YmQYkr7ck","vertical":true},
       {"title":"Cafés · 04","category":"Cafés","video":"https://www.youtube.com/watch?v=LX1x722Nhj0","vertical":true},
       {"title":"Publicités · 03","category":"Publicités","video":"https://www.youtube.com/watch?v=5iZL8A-Eo-I","vertical":true,"reel":true},
