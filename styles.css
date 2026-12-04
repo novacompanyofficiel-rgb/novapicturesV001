@@ -1575,7 +1575,7 @@ html.hero-motion.site-entered .site-preloader.gone~main .hero-title{animation:no
 @media(max-width:600px){.voices-section .voices-actions,.voices-actions{margin-top:26px}.voices-open{padding:13px 22px;font-size:13px}}
 
 /* YouTube: thumbnail over the player while it loads (no black screen) */
-.yt-cover{position:absolute;inset:0;z-index:1;background:#000;overflow:hidden;pointer-events:none;transition:opacity .4s ease}
+.yt-cover{position:absolute;inset:0;z-index:2;background:#000;overflow:hidden;pointer-events:none;transition:opacity .4s ease}
 .yt-cover.is-gone{opacity:0}
 .yt-cover-img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
 .yt-cover-spin{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:ytspin .9s linear infinite}

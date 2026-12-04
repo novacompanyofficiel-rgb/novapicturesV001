@@ -650,10 +650,10 @@ function mountCleanEmbed(fr,info,title,snd){
  const onMsg=e=>{if(e.source!==f.contentWindow)return;if(!f.isConnected){removeEventListener('message',onMsg);return}
   let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}const info=d&&d.info;if(!info&&d?.event!=='onStateChange')return;
   const st=d.event==='onStateChange'?d.info:info.playerState;
-  if(info&&info.duration>0)dur=info.duration;if(info&&typeof info.currentTime==='number'){base=info.currentTime;baseAt=performance.now()}
+  if(info&&info.duration>0)dur=info.duration;if(info&&typeof info.currentTime==='number'){base=info.currentTime;baseAt=performance.now();if(info.currentTime>0.3&&(st===1||state===1))hideCover()}
   if(st===1&&snd&&!soundAsked){soundAsked=true;unmutedAt=performance.now();ytCmd(f,'unMute')}
   if(st===2&&unmutedAt&&performance.now()-unmutedAt<1500){unmutedAt=0;ytCmd(f,'mute');ytCmd(f,'playVideo');return} // sound refused: keep playing silently
-  if(typeof st==='number'&&st!==state){if(state===1&&st!==1){base=base+(performance.now()-baseAt)/1000*(baseAt?1:0);baseAt=performance.now()}if(st===1){baseAt=performance.now();hideCover()}state=st;shield.classList.toggle('is-paused',st===2);if(st===0&&inReel&&!reelOverlay.hidden)stepReel(1)}};
+  if(typeof st==='number'&&st!==state){if(state===1&&st!==1){base=base+(performance.now()-baseAt)/1000*(baseAt?1:0);baseAt=performance.now()}if(st===1)baseAt=performance.now();state=st;shield.classList.toggle('is-paused',st===2);if(st===0&&inReel&&!reelOverlay.hidden)stepReel(1)}};
  addEventListener('message',onMsg);
  shield.addEventListener('click',toggle);shield.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();toggle()}});
  // No play/mute command on load (it made YouTube flash its own pause icon): the URL already asks for autoplay with the right sound.
